@@ -17,6 +17,14 @@ import {
   triggerPreEmptiveEvacuation,
 } from '../lib/simulation-engine';
 
+const MODULE_IDS = ['ai_chat', 'side_by_side', 'river_diagram', 'risk_map', 'early_evac', 'shelters', 'offline_hub'] as const;
+
+type ModuleId = (typeof MODULE_IDS)[number];
+
+function isModuleId(value: string): value is ModuleId {
+  return (MODULE_IDS as readonly string[]).includes(value);
+}
+
 export default function HomePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -25,14 +33,14 @@ export default function HomePage() {
   );
   const [previewMode2d3d, setPreviewMode2d3d] = useState<'2d' | '3d' | 'gmaps'>('2d');
   const [triggeredNotice, setTriggeredNotice] = useState<string | null>(null);
-  const [activeModule, setActiveModule] = useState<'ai_chat' | 'side_by_side' | 'river_diagram' | 'risk_map' | 'early_evac' | 'shelters' | 'offline_hub'>('ai_chat');
+  const [activeModule, setActiveModule] = useState<ModuleId>('ai_chat');
   const [riverStageMeters, setRiverStageMeters] = useState<number>(51.8);
   const [homeSearchQuery, setHomeSearchQuery] = useState<string>('');
 
   useEffect(() => {
     const mod = searchParams.get('module');
-    if (mod && ['ai_chat', 'side_by_side', 'river_diagram', 'risk_map', 'early_evac', 'shelters', 'offline_hub'].includes(mod)) {
-      setActiveModule(mod as any);
+    if (mod && isModuleId(mod)) {
+      setActiveModule(mod);
     }
   }, [searchParams]);
 
