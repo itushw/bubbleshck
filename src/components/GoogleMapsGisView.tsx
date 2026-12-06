@@ -8,6 +8,11 @@ import {
 } from '@vis.gl/react-google-maps';
 import { MapPin, ShieldCheck, AlertTriangle, Layers, Navigation, Key, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { WARD_COORDINATES, SAFE_SHELTERS } from '../lib/shelters-data';
+import { SafeShelter } from '../lib/types';
+
+type SelectedEntity =
+  | ({ entityKind: 'ward'; key: string } & (typeof WARD_COORDINATES)[string])
+  | ({ entityKind: 'shelter' } & SafeShelter);
 
 interface GoogleMapsGisViewProps {
   riverStageMeters: number;
@@ -35,12 +40,12 @@ export default function GoogleMapsGisView({
       try { localStorage.removeItem('jalsetu_gmaps_api_key'); } catch { /* Storage may be disabled. */ }
     }
     return (
-      (import.meta as any).env?.VITE_GOOGLE_MAPS_API_KEY || ''
+      import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''
     );
   });
 
   const [mapTypeId, setMapTypeId] = useState<string>('hybrid');
-  const [selectedEntity, setSelectedEntity] = useState<any | null>(null);
+  const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
   const [showKeyModal, setShowKeyModal] = useState<boolean>(false);
   const [tempKeyInput, setTempKeyInput] = useState<string>(apiKey);
   const [keySavedSuccess, setKeySavedSuccess] = useState<boolean>(false);
