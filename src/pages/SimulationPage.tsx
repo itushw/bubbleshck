@@ -11,7 +11,7 @@ import {
   injectPurabBridgeClosure,
   triggerPreEmptiveEvacuation,
 } from '../lib/simulation-engine';
-import { SimulationState, ScenarioId, ResourceUnit } from '../lib/types';
+import { SimulationState, ScenarioId, ResourceUnit, DecisionLogEntry } from '../lib/types';
 import {
   Play,
   Pause,
@@ -39,13 +39,13 @@ export default function SimulationPage() {
   );
   const [activeTab, setActiveTab] = useState<'canvas' | 'fleet' | 'human_control' | 'decisions'>('canvas');
   const [canvasViewMode, setCanvasViewMode] = useState<'2d' | '3d' | 'gmaps' | 'dual'>('2d');
-  const [selectedLog, setSelectedLog] = useState<any | null>(null);
+  const [selectedLog, setSelectedLog] = useState<DecisionLogEntry | null>(null);
   const [humanRole, setHumanRole] = useState<'commander' | 'shelter_manager' | 'dispatcher'>('commander');
   const [humanFeedback, setHumanFeedback] = useState<{ message: string; success: boolean } | null>(null);
   const [overrideShelterCap, setOverrideShelterCap] = useState<number>(36);
 
   useEffect(() => {
-    let timer: any = null;
+    let timer: ReturnType<typeof setInterval> | null = null;
     if (state.isRunning) {
       timer = setInterval(() => {
         setState((prev) => {
@@ -274,7 +274,7 @@ export default function SimulationPage() {
               <span className="text-neutral-500 font-mono mr-2">Protocol:</span>
               <select
                 value={coordinationMode}
-                onChange={(e) => handleModeChange(e.target.value as any)}
+                onChange={(e) => handleModeChange(e.target.value as 'decentralized' | 'centralized')}
                 className="border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-mono font-medium text-neutral-900 focus:outline-none focus:border-neutral-900"
               >
                 <option value="decentralized">Decentralized Contract Net Protocol</option>
