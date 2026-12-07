@@ -18,14 +18,9 @@ import {
   RotateCcw,
   Download,
   Shield,
-  Layers,
   ChevronRight,
   AlertTriangle,
   CheckCircle2,
-  XCircle,
-  HelpCircle,
-  Clock,
-  Compass,
 } from 'lucide-react';
 
 export default function SimulationPage() {
@@ -104,7 +99,7 @@ export default function SimulationPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `bubbles_run_${scenarioId}_t${state.currentMinute}.json`;
+    a.download = `bubbles_run_$${scenarioId}_t$${state.currentMinute}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -113,17 +108,17 @@ export default function SimulationPage() {
     const headers = ['minute', 'time', 'type', 'title', 'explanation'];
     const rows = state.logs.map((l) => [
       l.timeMinute,
-      `"${l.timeString}"`,
+      `"$${l.timeString}"`,
       l.type,
-      `"${l.title.replace(/"/g, '""')}"`,
-      `"${l.explanation.replace(/"/g, '""')}"`,
+      `"$${l.title.replace(/"/g, '""')}"`,
+      `"$${l.explanation.replace(/"/g, '""')}"`,
     ]);
     const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `bubbles_decision_audit_${scenarioId}_t${state.currentMinute}.csv`;
+    a.download = `bubbles_decision_audit_$${scenarioId}_t$${state.currentMinute}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -145,7 +140,7 @@ export default function SimulationPage() {
           <div className="flex items-center space-x-6">
             <button
               onClick={() => setActiveTab('canvas')}
-              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer ${
+              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer $${
                 activeTab === 'canvas'
                   ? 'border-neutral-900 text-neutral-900 font-semibold'
                   : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -155,7 +150,7 @@ export default function SimulationPage() {
             </button>
             <button
               onClick={() => setActiveTab('fleet')}
-              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer ${
+              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer $${
                 activeTab === 'fleet'
                   ? 'border-neutral-900 text-neutral-900 font-semibold'
                   : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -165,7 +160,7 @@ export default function SimulationPage() {
             </button>
             <button
               onClick={() => setActiveTab('human_control')}
-              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer ${
+              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer $${
                 activeTab === 'human_control'
                   ? 'border-neutral-900 text-neutral-900 font-semibold'
                   : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -175,7 +170,7 @@ export default function SimulationPage() {
             </button>
             <button
               onClick={() => setActiveTab('decisions')}
-              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer ${
+              className={`py-3 font-medium transition-colors border-b-2 cursor-pointer $${
                 activeTab === 'decisions'
                   ? 'border-neutral-900 text-neutral-900 font-semibold'
                   : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -289,7 +284,7 @@ export default function SimulationPage() {
               <div className="flex border border-neutral-300 bg-neutral-100 p-0.5">
                 <button
                   onClick={() => setCanvasViewMode('2d')}
-                  className={`px-2 py-1 cursor-pointer ${
+                  className={`px-2 py-1 cursor-pointer $${
                     canvasViewMode === '2d' ? 'bg-neutral-900 text-white font-bold' : 'text-neutral-600'
                   }`}
                 >
@@ -297,7 +292,7 @@ export default function SimulationPage() {
                 </button>
                 <button
                   onClick={() => setCanvasViewMode('gmaps')}
-                  className={`px-2 py-1 cursor-pointer flex items-center gap-1 ${
+                  className={`px-2 py-1 cursor-pointer flex items-center gap-1 $${
                     canvasViewMode === 'gmaps' ? 'bg-neutral-900 text-white font-bold' : 'text-neutral-600'
                   }`}
                 >
@@ -306,7 +301,7 @@ export default function SimulationPage() {
                 </button>
                 <button
                   onClick={() => setCanvasViewMode('3d')}
-                  className={`px-2 py-1 cursor-pointer flex items-center gap-1 ${
+                  className={`px-2 py-1 cursor-pointer flex items-center gap-1 $${
                     canvasViewMode === '3d' ? 'bg-neutral-900 text-white font-bold' : 'text-neutral-600'
                   }`}
                 >
@@ -315,7 +310,7 @@ export default function SimulationPage() {
                 </button>
                 <button
                   onClick={() => setCanvasViewMode('dual')}
-                  className={`px-2 py-1 cursor-pointer flex items-center gap-1 ${
+                  className={`px-2 py-1 cursor-pointer flex items-center gap-1 $${
                     canvasViewMode === 'dual' ? 'bg-neutral-900 text-white font-bold' : 'text-neutral-600'
                   }`}
                 >
@@ -325,7 +320,7 @@ export default function SimulationPage() {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className={`w-2 h-2 rounded-full ${state.isRunning ? 'bg-emerald-600 animate-pulse' : 'bg-neutral-400'}`} />
+              <span className={`w-2 h-2 rounded-full $${state.isRunning ? 'bg-emerald-600 animate-pulse' : 'bg-neutral-400'}`} />
               <span>{state.isRunning ? 'Executing' : 'Paused'}</span>
             </div>
           </div>
@@ -412,7 +407,7 @@ export default function SimulationPage() {
                       edges={state.edges}
                       resources={state.resources}
                       currentMinute={state.currentMinute}
-                      timeString={`T+${state.currentMinute.toString().padStart(2, '0')}:00 IST`}
+                      timeString={`T+$${state.currentMinute.toString().padStart(2, '0')}:00 IST`}
                       className="h-[440px] sm:h-[480px]"
                       highlightLowLying={true}
                     />
@@ -604,7 +599,7 @@ export default function SimulationPage() {
                           setHumanRole(r);
                           setHumanFeedback(null);
                         }}
-                        className={`px-3 py-1.5 text-xs font-mono capitalize transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 text-xs font-mono capitalize transition-colors cursor-pointer $${
                           humanRole === r ? 'bg-neutral-900 text-white font-semibold' : 'bg-white text-neutral-600 hover:bg-neutral-50'
                         }`}
                       >
@@ -616,7 +611,7 @@ export default function SimulationPage() {
               </div>
 
               {humanFeedback && (
-                <div className={`p-3 mb-6 text-xs font-mono border ${
+                <div className={`p-3 mb-6 text-xs font-mono border $${
                   humanFeedback.success ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
                 }`}>
                   {humanFeedback.message}
@@ -673,12 +668,12 @@ export default function SimulationPage() {
                       onClick={() => {
                         if (overrideShelterCap > 50) {
                           setHumanFeedback({
-                            message: `REJECTED: Capacity ${overrideShelterCap} exceeds structural physical maximum of 50 beds.`,
+                            message: `REJECTED: Capacity $${overrideShelterCap} exceeds structural physical maximum of 50 beds.`,
                             success: false,
                           });
                         } else {
                           setHumanFeedback({
-                            message: `SUCCESS: Capacity updated to ${overrideShelterCap} beds.`,
+                            message: `SUCCESS: Capacity updated to $${overrideShelterCap} beds.`,
                             success: true,
                           });
                         }
@@ -730,13 +725,13 @@ export default function SimulationPage() {
                   <div
                     key={log.id}
                     onClick={() => setSelectedLog(log)}
-                    className={`p-4 border transition-colors cursor-pointer ${
+                    className={`p-4 border transition-colors cursor-pointer $${
                       selectedLog?.id === log.id ? 'border-neutral-900 bg-amber-50/40' : 'border-neutral-200 hover:bg-neutral-50'
                     }`}
                   >
                     <div className="flex justify-between items-center text-xs font-mono mb-1">
                       <span className="font-bold text-neutral-900">{log.timeString}</span>
-                      <span className={`px-2 py-0.5 text-[10px] font-bold uppercase ${
+                      <span className={`px-2 py-0.5 text-[10px] font-bold uppercase $${
                         log.type === 'disruption'
                           ? 'bg-red-100 text-red-800'
                           : log.type === 'assignment'
@@ -760,3 +755,4 @@ export default function SimulationPage() {
     </div>
   );
 }
+

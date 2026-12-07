@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, ShieldAlert, ArrowRight, CheckCircle2, AlertTriangle, Users, Navigation, Sparkles } from 'lucide-react';
+import { Clock, ShieldAlert, CheckCircle2, Sparkles } from 'lucide-react';
 import { SimulationState } from '../lib/types';
 import { triggerPreEmptiveEvacuation } from '../lib/simulation-engine';
 
@@ -195,3 +195,4 @@ export default function PreDisasterEvacuationPlanner({
     </div>
   );
 }
+

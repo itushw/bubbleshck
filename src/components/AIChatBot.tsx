@@ -1,5 +1,5 @@
+import { useState, useRef, useEffect } from 'react';
 import { Send, Bot, Sparkles, Volume2, VolumeX, RefreshCw, ExternalLink } from 'lucide-react';
-import { Send, Bot, User, Sparkles, Volume2, VolumeX, ShieldCheck, AlertCircle, RefreshCw, ExternalLink } from 'lucide-react';
 import { Link } from '../lib/navigation';
 import { ChatMessage, SimulationState } from '../lib/types';
 
@@ -32,7 +32,7 @@ export default function AIChatBot({
       sender: 'assistant',
       content: `Welcome to the BUBBLES Operational AI Commander. I provide real-time decision support, evacuation routing, hydrological analysis, and multi-agent coordination telemetry.
 
-Current Telemetry: River Saryu stage is **${riverStageMeters.toFixed(1)}m** (${riverStageMeters >= 53.0 ? 'CRITICAL DANGER' : riverStageMeters >= 51.5 ? 'WARNING LEVEL' : 'NORMAL'}). Purab Bridge is **${bridgeIsOpen ? 'OPEN' : 'CLOSED TO WHEELED VEHICLES'}**.
+Current Telemetry: River Saryu stage is **$${riverStageMeters.toFixed(1)}m** ($${riverStageMeters >= 53.0 ? 'CRITICAL DANGER' : riverStageMeters >= 51.5 ? 'WARNING LEVEL' : 'NORMAL'}). Purab Bridge is **$${bridgeIsOpen ? 'OPEN' : 'CLOSED TO WHEELED VEHICLES'}**.
 
 How can I assist your flood response operation?`,
       timestamp: '09:00 IST',
@@ -76,7 +76,7 @@ How can I assist your flood response operation?`,
     if (!textToSend.trim() || isLoading) return;
 
     const userMsg: ChatMessage = {
-      id: `user_${Date.now()}`,
+      id: `user_$${Date.now()}`,
       sender: 'user',
       content: textToSend.trim(),
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -111,7 +111,7 @@ How can I assist your flood response operation?`,
 
       const data = await response.json();
       const assistantMsg: ChatMessage = {
-        id: `assistant_${Date.now()}`,
+        id: `assistant_$${Date.now()}`,
         sender: 'assistant',
         content: data.reply || 'No response generated.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -121,20 +121,20 @@ How can I assist your flood response operation?`,
     } catch {
       // Offline / Local Heuristic fallback
       let fallbackText = `BUBBLES Automated Advisory:
-- River Saryu is at ${riverStageMeters.toFixed(1)}m.
-- Purab Bridge is ${bridgeIsOpen ? 'passable' : 'CLOSED due to 75cm current'}.
+- River Saryu is at $${riverStageMeters.toFixed(1)}m.
+- Purab Bridge is $${bridgeIsOpen ? 'passable' : 'CLOSED due to 75cm current'}.
 - Low-lying zone priority: Naya Tola (45m) and Moti Basti (46m) must be evacuated before flood crests.
 - Safe shelter with vacancies: School Shelter (62m elevation) & Community Shelter (59m).
 - Offline emergency radio: VHF Channel 16 (156.800 MHz). National Helpline: 1078.`;
 
       if (textToSend.toLowerCase().includes('bridge')) {
         fallbackText = bridgeIsOpen
-          ? `Purab Bridge is currently OPEN, but river stage is ${riverStageMeters.toFixed(1)}m. We recommend non-essential traffic cross immediately before water crests.`
+          ? `Purab Bridge is currently OPEN, but river stage is $${riverStageMeters.toFixed(1)}m. We recommend non-essential traffic cross immediately before water crests.`
           : `Purab Bridge is strictly CLOSED. Water depth is 75cm across the northern ramp. Wheeled vehicles cannot cross. Use the southern bypass or request Boat BT-01.`;
       }
 
       const fallbackMsg: ChatMessage = {
-        id: `assistant_${Date.now()}`,
+        id: `assistant_$${Date.now()}`,
         sender: 'assistant',
         content: fallbackText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -158,7 +158,7 @@ How can I assist your flood response operation?`,
   };
 
   return (
-    <div className={`bg-white border border-neutral-300 flex flex-col shadow-xs ${className}`}>
+    <div className={`bg-white border border-neutral-300 flex flex-col shadow-xs $${className}`}>
       {/* Chatbot Header */}
       <div className="p-4 border-b border-neutral-200 bg-neutral-50/80 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -192,7 +192,7 @@ How can I assist your flood response operation?`,
           </Link>
           <button
             onClick={() => handleSpeak(messages[messages.length - 1]?.content || '')}
-            className={`p-1.5 border text-xs font-mono transition-colors flex items-center gap-1 ${
+            className={`p-1.5 border text-xs font-mono transition-colors flex items-center gap-1 $${
               isSpeaking
                 ? 'bg-amber-100 border-amber-500 text-amber-900'
                 : 'border-neutral-300 text-neutral-700 hover:bg-neutral-100'
@@ -227,7 +227,7 @@ How can I assist your flood response operation?`,
           return (
             <div
               key={msg.id}
-              className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
+              className={`flex flex-col $${isUser ? 'items-end' : 'items-start'}`}
             >
               <div className="flex items-center gap-1.5 mb-1 text-[10px] font-mono text-neutral-400">
                 <span>{isUser ? 'Operations Officer' : 'BUBBLES Commander AI'}</span>
@@ -235,7 +235,7 @@ How can I assist your flood response operation?`,
                 <span>{msg.timestamp}</span>
               </div>
               <div
-                className={`max-w-[88%] p-3.5 text-xs leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-[88%] p-3.5 text-xs leading-relaxed whitespace-pre-wrap $${
                   isUser
                     ? 'bg-neutral-900 text-white'
                     : 'bg-white border border-neutral-300 text-neutral-800 shadow-2xs font-sans'
@@ -302,3 +302,4 @@ How can I assist your flood response operation?`,
     </div>
   );
 }
+

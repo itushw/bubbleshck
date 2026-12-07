@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from '../lib/navigation';
-import { ArrowLeft, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export default function MethodologyPage() {
   const [selectedProtocol, setSelectedProtocol] = useState<'decentralized' | 'centralized'>('decentralized');
@@ -82,7 +82,7 @@ export default function MethodologyPage() {
         <div className="flex border-b border-neutral-200 mb-8">
           <button
             onClick={() => setSelectedProtocol('decentralized')}
-            className={`pb-3 text-sm font-medium transition-colors border-b-2 mr-8 cursor-pointer ${
+            className={`pb-3 text-sm font-medium transition-colors border-b-2 mr-8 cursor-pointer $${
               selectedProtocol === 'decentralized'
                 ? 'border-neutral-900 text-neutral-900'
                 : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -92,7 +92,7 @@ export default function MethodologyPage() {
           </button>
           <button
             onClick={() => setSelectedProtocol('centralized')}
-            className={`pb-3 text-sm font-medium transition-colors border-b-2 cursor-pointer ${
+            className={`pb-3 text-sm font-medium transition-colors border-b-2 cursor-pointer $${
               selectedProtocol === 'centralized'
                 ? 'border-neutral-900 text-neutral-900'
                 : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -221,3 +221,4 @@ export default function MethodologyPage() {
     </div>
   );
 }
+

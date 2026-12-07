@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Layers, Eye, Shield, AlertTriangle, Waves, Compass, Activity, Navigation } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { RiskZone } from '../lib/types';
 import CesiumTerrainView from './CesiumTerrainView';
 
@@ -128,7 +128,7 @@ export default function DynamicRiskMapOverlay({
           <div className="flex border border-neutral-300 bg-neutral-100 p-0.5 text-xs font-mono">
             <button
               onClick={() => setViewMode('2d')}
-              className={`px-3 py-1.5 cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 cursor-pointer transition-colors $${
                 viewMode === '2d'
                   ? 'bg-neutral-900 text-white font-semibold'
                   : 'text-neutral-600 hover:text-neutral-900'
@@ -138,7 +138,7 @@ export default function DynamicRiskMapOverlay({
             </button>
             <button
               onClick={() => setViewMode('3d')}
-              className={`px-3 py-1.5 cursor-pointer transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 cursor-pointer transition-colors flex items-center gap-1.5 $${
                 viewMode === '3d'
                   ? 'bg-neutral-900 text-white font-semibold'
                   : 'text-neutral-600 hover:text-neutral-900'
@@ -290,7 +290,7 @@ export default function DynamicRiskMapOverlay({
               return (
                 <g
                   key={zone.id}
-                  transform={`translate(${zone.coordinates.x}, ${zone.coordinates.y})`}
+                  transform={`translate($${zone.coordinates.x}, $${zone.coordinates.y})`}
                   className="cursor-pointer transition-transform hover:scale-110"
                   onClick={() => handleZoneClick(zone)}
                 >
@@ -361,7 +361,7 @@ export default function DynamicRiskMapOverlay({
                   {selectedZone.name}
                 </h3>
               </div>
-              <span className={`px-2.5 py-1 text-xs font-mono font-bold uppercase ${
+              <span className={`px-2.5 py-1 text-xs font-mono font-bold uppercase $${
                 selectedZone.riskLevel === 'Extreme'
                   ? 'bg-red-600 text-white'
                   : selectedZone.riskLevel === 'High'
@@ -390,13 +390,13 @@ export default function DynamicRiskMapOverlay({
               <div className="flex justify-between py-1 border-b border-neutral-200">
                 <span className="text-neutral-600">Lead Time to Flooding:</span>
                 <span className="font-bold text-amber-800">
-                  {selectedZone.timeToFloodingMinutes > 200 ? 'Safe / Non-Flood' : `${selectedZone.timeToFloodingMinutes} minutes`}
+                  {selectedZone.timeToFloodingMinutes > 200 ? 'Safe / Non-Flood' : `$${selectedZone.timeToFloodingMinutes} minutes`}
                 </span>
               </div>
               <div className="flex justify-between py-1 border-b border-neutral-200">
                 <span className="text-neutral-600">Evacuation Priority:</span>
                 <span className="font-bold text-neutral-900">
-                  {selectedZone.evacuationPriority === 0 ? 'Designated Refuge' : `Priority #${selectedZone.evacuationPriority}`}
+                  {selectedZone.evacuationPriority === 0 ? 'Designated Refuge' : `Priority #$${selectedZone.evacuationPriority}`}
                 </span>
               </div>
             </div>
@@ -433,3 +433,4 @@ export default function DynamicRiskMapOverlay({
     </div>
   );
 }
+

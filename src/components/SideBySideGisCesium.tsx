@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Columns2, Maximize2, Compass, Layers, MapPin, Key, Waves, AlertTriangle, ShieldCheck, RefreshCw } from 'lucide-react';
+import { Columns2, Compass } from 'lucide-react';
 import GoogleMapsGisView from './GoogleMapsGisView';
 import CesiumTerrainView from './CesiumTerrainView';
 import { WARD_COORDINATES, SAFE_SHELTERS } from '../lib/shelters-data';
@@ -47,7 +47,7 @@ export default function SideBySideGisCesium({
   };
 
   return (
-    <div className={`bg-white border border-neutral-300 p-6 space-y-6 ${className}`}>
+    <div className={`bg-white border border-neutral-300 p-6 space-y-6 $${className}`}>
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-neutral-200 pb-5">
         <div>
@@ -68,7 +68,7 @@ export default function SideBySideGisCesium({
           <div className="flex border border-neutral-300 bg-neutral-100 p-0.5 text-xs font-mono">
             <button
               onClick={() => setLayoutMode('split')}
-              className={`px-3 py-1.5 cursor-pointer transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 cursor-pointer transition-colors flex items-center gap-1.5 $${
                 layoutMode === 'split' ? 'bg-neutral-900 text-white font-bold' : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
@@ -77,7 +77,7 @@ export default function SideBySideGisCesium({
             </button>
             <button
               onClick={() => setLayoutMode('gmaps')}
-              className={`px-3 py-1.5 cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 cursor-pointer transition-colors $${
                 layoutMode === 'gmaps' ? 'bg-neutral-900 text-white font-bold' : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
@@ -85,7 +85,7 @@ export default function SideBySideGisCesium({
             </button>
             <button
               onClick={() => setLayoutMode('cesium')}
-              className={`px-3 py-1.5 cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 cursor-pointer transition-colors $${
                 layoutMode === 'cesium' ? 'bg-neutral-900 text-white font-bold' : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
@@ -106,7 +106,7 @@ export default function SideBySideGisCesium({
         <div className="flex items-center gap-1.5 flex-wrap">
           <button
             onClick={() => handleFocus('overview')}
-            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors $${
               focusedLocation.key === 'overview' ? 'bg-neutral-900 text-white font-bold' : 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
             }`}
           >
@@ -114,7 +114,7 @@ export default function SideBySideGisCesium({
           </button>
           <button
             onClick={() => handleFocus('naya_tola')}
-            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors $${
               focusedLocation.key === 'naya_tola' ? 'bg-red-700 text-white font-bold border-red-700' : 'bg-white border-neutral-300 text-red-700 hover:bg-red-50'
             }`}
           >
@@ -122,7 +122,7 @@ export default function SideBySideGisCesium({
           </button>
           <button
             onClick={() => handleFocus('moti_basti')}
-            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors $${
               focusedLocation.key === 'moti_basti' ? 'bg-amber-700 text-white font-bold border-amber-700' : 'bg-white border-neutral-300 text-amber-800 hover:bg-amber-50'
             }`}
           >
@@ -130,7 +130,7 @@ export default function SideBySideGisCesium({
           </button>
           <button
             onClick={() => handleFocus('school_shelter')}
-            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors $${
               focusedLocation.key === 'school_shelter' ? 'bg-emerald-800 text-white font-bold border-emerald-800' : 'bg-white border-neutral-300 text-emerald-800 hover:bg-emerald-50'
             }`}
           >
@@ -138,7 +138,7 @@ export default function SideBySideGisCesium({
           </button>
           <button
             onClick={() => handleFocus('bridge')}
-            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors ${
+            className={`px-2.5 py-1 border text-[11px] cursor-pointer transition-colors $${
               focusedLocation.key === 'bridge' ? 'bg-neutral-900 text-white font-bold' : 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
             }`}
           >
@@ -252,3 +252,4 @@ export default function SideBySideGisCesium({
     </div>
   );
 }
+

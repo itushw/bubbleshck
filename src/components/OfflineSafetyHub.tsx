@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ShieldCheck, Download, CheckSquare, Square, Phone, Radio, AlertTriangle, FileText, Wifi, WifiOff } from 'lucide-react';
+import { ShieldCheck, Download, CheckSquare, Square, Phone, Wifi, WifiOff } from 'lucide-react';
 import { getOfflineSafetyPack, saveChecklistState, exportPrintableEmergencyCard, DEFAULT_OFFLINE_PACK } from '../lib/offline-storage';
 import { OfflineSafetyPack } from '../lib/types';
 
@@ -38,7 +38,7 @@ export default function OfflineSafetyHub() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `BUBBLES_EMERGENCY_SAFETY_CARD_${new Date().toISOString().slice(0, 10)}.txt`;
+    a.download = `BUBBLES_EMERGENCY_SAFETY_CARD_$${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
     setDownloadSuccess(true);
@@ -78,7 +78,7 @@ export default function OfflineSafetyHub() {
       </div>
 
       {/* Offline Status Badge */}
-      <div className={`p-4 border text-xs font-mono flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 ${
+      <div className={`p-4 border text-xs font-mono flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 $${
         isOnline
           ? 'bg-emerald-50/60 border-emerald-300 text-emerald-950'
           : 'bg-amber-50/70 border-amber-300 text-amber-950'
@@ -133,7 +133,7 @@ export default function OfflineSafetyHub() {
           <div className="w-full bg-neutral-200 h-1.5 mb-4">
             <div
               className="bg-neutral-900 h-1.5 transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
+              style={{ width: `$${progressPct}%` }}
             />
           </div>
 
@@ -152,7 +152,7 @@ export default function OfflineSafetyHub() {
                   )}
                 </div>
                 <div className="text-xs">
-                  <span className={`leading-relaxed font-sans ${
+                  <span className={`leading-relaxed font-sans $${
                     item.checked ? 'line-through text-neutral-400' : 'text-neutral-800'
                   }`}>
                     {item.item}
@@ -235,3 +235,4 @@ export default function OfflineSafetyHub() {
     </div>
   );
 }
+

@@ -4,26 +4,13 @@ import {
   Sparkles,
   Search,
   Bot,
-  User,
   ArrowRight,
   ExternalLink,
-  Layers,
-  MapPin,
-  Waves,
-  ShieldCheck,
-  Compass,
-  Radio,
-  FileText,
   Volume2,
   VolumeX,
-  Clock,
   Send,
   HelpCircle,
   BookOpen,
-  CheckCircle2,
-  AlertTriangle,
-  Play,
-  RotateCcw,
 } from 'lucide-react';
 
 interface SiteFeature {
@@ -326,7 +313,7 @@ What would you like to explore or navigate to right now?`,
     if (!userText || isLoading) return;
 
     const userMsg = {
-      id: `u_${Date.now()}`,
+      id: `u_$${Date.now()}`,
       role: 'user' as const,
       text: userText,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -348,7 +335,7 @@ What would you like to explore or navigate to right now?`,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          message: `The user is looking up something on the BUBBLES website: "${userText}". 
+          message: `The user is looking up something on the BUBBLES website: "$${userText}". 
 Explain what feature or page on the website answers their question, how to access it, and provide the technical/operational details. 
 Mention exact page routes (e.g. /, /simulation, /exercises, /methodology, /audio-dispatch, /login, /contact) and modules.`,
           context: {
@@ -363,7 +350,7 @@ Mention exact page routes (e.g. /, /simulation, /exercises, /methodology, /audio
       const data = await response.json();
 
       const assistantMsg = {
-        id: `a_${Date.now()}`,
+        id: `a_$${Date.now()}`,
         role: 'assistant' as const,
         text: data.reply || 'Here is what I found on the BUBBLES portal.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -389,7 +376,7 @@ Mention exact page routes (e.g. /, /simulation, /exercises, /methodology, /audio
       } else if (qLower.includes('river') || qLower.includes('breach') || qLower.includes('overflow') || qLower.includes('diagram')) {
         fallback += `The **River Overflow & Embankment Breach Diagram** visualizes:
 - Saryu River Stage (current 51.8m) vs 54.5m Embankment Crest.
-- Broad-crested weir overtopping discharge ($Q = C \\cdot L \\cdot H^{1.5}$).
+- Broad-crested weir overtopping discharge ($$Q = C \\cdot L \\cdot H^{1.5}$$).
 - Inundation lead times for low-lying settlements (Naya Tola 45m floods in ~35 mins).
 👉 View it directly on the Home page under the **"River Overflow Diagram"** module.`;
       } else if (qLower.includes('low') || qLower.includes('evac') || qLower.includes('early') || qLower.includes('priorit')) {
@@ -434,7 +421,7 @@ Try asking about any of these, or select one of the quick cards below!`;
       }
 
       const fallbackMsg = {
-        id: `a_${Date.now()}`,
+        id: `a_$${Date.now()}`,
         role: 'assistant' as const,
         text: fallback,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -449,7 +436,7 @@ Try asking about any of these, or select one of the quick cards below!`;
 
   const handleLaunchFeature = (feat: SiteFeature) => {
     if (feat.path === '/' && feat.isHomeModule && feat.moduleKey) {
-      router.push(`/?module=${feat.moduleKey}`);
+      router.push(`/?module=$${feat.moduleKey}`);
     } else {
       router.push(feat.path);
     }
@@ -482,7 +469,7 @@ Try asking about any of these, or select one of the quick cards below!`;
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => setActiveTab('ask')}
-              className={`px-4 py-2 text-xs font-mono border transition-colors cursor-pointer flex items-center gap-1.5 ${
+              className={`px-4 py-2 text-xs font-mono border transition-colors cursor-pointer flex items-center gap-1.5 $${
                 activeTab === 'ask'
                   ? 'bg-neutral-900 text-white border-neutral-900 font-bold'
                   : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
@@ -493,7 +480,7 @@ Try asking about any of these, or select one of the quick cards below!`;
             </button>
             <button
               onClick={() => setActiveTab('catalog')}
-              className={`px-4 py-2 text-xs font-mono border transition-colors cursor-pointer flex items-center gap-1.5 ${
+              className={`px-4 py-2 text-xs font-mono border transition-colors cursor-pointer flex items-center gap-1.5 $${
                 activeTab === 'catalog'
                   ? 'bg-neutral-900 text-white border-neutral-900 font-bold'
                   : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
@@ -548,7 +535,7 @@ Try asking about any of these, or select one of the quick cards below!`;
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1 transition-colors cursor-pointer text-xs ${
+                className={`px-2.5 py-1 transition-colors cursor-pointer text-xs $${
                   selectedCategory === cat
                     ? 'bg-neutral-900 text-white font-semibold'
                     : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
@@ -582,7 +569,7 @@ Try asking about any of these, or select one of the quick cards below!`;
 
                 <button
                   onClick={() => handleSpeak(chatHistory[chatHistory.length - 1]?.text || '')}
-                  className={`p-1.5 border text-xs font-mono transition-colors flex items-center gap-1 ${
+                  className={`p-1.5 border text-xs font-mono transition-colors flex items-center gap-1 $${
                     isSpeaking
                       ? 'bg-amber-100 border-amber-500 text-amber-900'
                       : 'border-neutral-300 text-neutral-700 hover:bg-neutral-100'
@@ -601,7 +588,7 @@ Try asking about any of these, or select one of the quick cards below!`;
                   return (
                     <div
                       key={item.id}
-                      className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
+                      className={`flex flex-col $${isUser ? 'items-end' : 'items-start'}`}
                     >
                       <div className="flex items-center gap-1.5 mb-1 text-[10px] font-mono text-neutral-400">
                         <span>{isUser ? 'You (Searcher)' : 'BUBBLES Intelligence'}</span>
@@ -610,7 +597,7 @@ Try asking about any of these, or select one of the quick cards below!`;
                       </div>
 
                       <div
-                        className={`max-w-[90%] p-4 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${
+                        className={`max-w-[90%] p-4 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap $${
                           isUser
                             ? 'bg-neutral-900 text-white'
                             : 'bg-white border border-neutral-300 text-neutral-800 shadow-2xs font-sans'
@@ -863,3 +850,4 @@ Try asking about any of these, or select one of the quick cards below!`;
     </div>
   );
 }
+

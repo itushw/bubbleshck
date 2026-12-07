@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useRouter, useSearchParams } from '../lib/navigation';
-import { Play, ArrowRight, Sparkles, Waves, Layers, Clock, MapPin, ShieldCheck, AlertTriangle, Search, Bot, ExternalLink, HelpCircle } from 'lucide-react';
+import { Play, ArrowRight, Sparkles, Search, Bot } from 'lucide-react';
 import NetworkMap from '../components/NetworkMap';
 import CesiumTerrainView from '../components/CesiumTerrainView';
 import AIChatBot from '../components/AIChatBot';
@@ -111,7 +111,7 @@ export default function HomePage() {
               <div className="absolute top-3 right-16 z-20 flex border border-neutral-700 bg-neutral-900/90 text-[10px] font-mono">
                 <button
                   onClick={() => setPreviewMode2d3d('2d')}
-                  className={`px-2.5 py-1 cursor-pointer ${
+                  className={`px-2.5 py-1 cursor-pointer $${
                     previewMode2d3d === '2d' ? 'bg-neutral-800 text-white font-bold' : 'text-neutral-400 hover:text-white'
                   }`}
                 >
@@ -119,7 +119,7 @@ export default function HomePage() {
                 </button>
                 <button
                   onClick={() => setPreviewMode2d3d('gmaps')}
-                  className={`px-2.5 py-1 cursor-pointer flex items-center gap-1 ${
+                  className={`px-2.5 py-1 cursor-pointer flex items-center gap-1 $${
                     previewMode2d3d === 'gmaps' ? 'bg-neutral-800 text-white font-bold' : 'text-neutral-400 hover:text-white'
                   }`}
                 >
@@ -128,7 +128,7 @@ export default function HomePage() {
                 </button>
                 <button
                   onClick={() => setPreviewMode2d3d('3d')}
-                  className={`px-2.5 py-1 cursor-pointer flex items-center gap-1 ${
+                  className={`px-2.5 py-1 cursor-pointer flex items-center gap-1 $${
                     previewMode2d3d === '3d' ? 'bg-neutral-800 text-white font-bold' : 'text-neutral-400 hover:text-white'
                   }`}
                 >
@@ -327,7 +327,7 @@ export default function HomePage() {
               </Link>
               <button
                 onClick={() => setActiveModule('ai_chat')}
-                className={`px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 border transition-colors cursor-pointer $${
                   activeModule === 'ai_chat' ? 'bg-neutral-900 text-white border-neutral-900 font-bold' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
                 }`}
               >
@@ -335,7 +335,7 @@ export default function HomePage() {
               </button>
               <button
                 onClick={() => setActiveModule('side_by_side')}
-                className={`px-3 py-1.5 border transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 border transition-colors cursor-pointer flex items-center gap-1.5 $${
                   activeModule === 'side_by_side' ? 'bg-neutral-900 text-white border-neutral-900 font-bold' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
                 }`}
               >
@@ -344,7 +344,7 @@ export default function HomePage() {
               </button>
               <button
                 onClick={() => setActiveModule('river_diagram')}
-                className={`px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 border transition-colors cursor-pointer $${
                   activeModule === 'river_diagram' ? 'bg-neutral-900 text-white border-neutral-900 font-bold' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
                 }`}
               >
@@ -352,7 +352,7 @@ export default function HomePage() {
               </button>
               <button
                 onClick={() => setActiveModule('risk_map')}
-                className={`px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 border transition-colors cursor-pointer $${
                   activeModule === 'risk_map' ? 'bg-neutral-900 text-white border-neutral-900 font-bold' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
                 }`}
               >
@@ -360,7 +360,7 @@ export default function HomePage() {
               </button>
               <button
                 onClick={() => setActiveModule('early_evac')}
-                className={`px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 border transition-colors cursor-pointer $${
                   activeModule === 'early_evac' ? 'bg-neutral-900 text-white border-neutral-900 font-bold' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
                 }`}
               >
@@ -368,7 +368,7 @@ export default function HomePage() {
               </button>
               <button
                 onClick={() => setActiveModule('shelters')}
-                className={`px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 border transition-colors cursor-pointer $${
                   activeModule === 'shelters' ? 'bg-neutral-900 text-white border-neutral-900 font-bold' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
                 }`}
               >
@@ -376,7 +376,7 @@ export default function HomePage() {
               </button>
               <button
                 onClick={() => setActiveModule('offline_hub')}
-                className={`px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 border transition-colors cursor-pointer $${
                   activeModule === 'offline_hub' ? 'bg-neutral-900 text-white border-neutral-900 font-bold' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'
                 }`}
               >
@@ -688,3 +688,4 @@ export default function HomePage() {
     </div>
   );
 }
+

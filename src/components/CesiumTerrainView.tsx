@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Layers, Eye, Navigation, Compass, AlertTriangle, ShieldCheck, Maximize2, RotateCcw } from 'lucide-react';
+import { Compass, AlertTriangle } from 'lucide-react';
 import { GraphNode, ResourceUnit } from '../lib/types';
 import { WARD_COORDINATES, SAFE_SHELTERS } from '../lib/shelters-data';
 
@@ -127,7 +127,7 @@ export default function CesiumTerrainView({
           const pinColor = isLowLying ? Cesium.Color.RED : Cesium.Color.ORANGE;
 
           viewer.entities.add({
-            id: `ward_${key}`,
+            id: `ward_$${key}`,
             position: Cesium.Cartesian3.fromDegrees(ward.lng, ward.lat, ward.elevation),
             point: {
               pixelSize: isLowLying ? 14 : 10,
@@ -136,7 +136,7 @@ export default function CesiumTerrainView({
               outlineWidth: 2,
             },
             label: {
-              text: `${ward.name}\n(Elev: ${ward.elevation}m)`,
+              text: `$${ward.name}\n(Elev: $${ward.elevation}m)`,
               font: '11px sans-serif',
               style: Cesium.LabelStyle.FILL_AND_OUTLINE,
               outlineWidth: 2,
@@ -151,7 +151,7 @@ export default function CesiumTerrainView({
         // Add 3D Safe Shelter Markers (High Ground)
         SAFE_SHELTERS.forEach((shelter) => {
           viewer.entities.add({
-            id: `shelter_${shelter.id}`,
+            id: `shelter_$${shelter.id}`,
             position: Cesium.Cartesian3.fromDegrees(
               shelter.coordinates.lng,
               shelter.coordinates.lat,
@@ -164,7 +164,7 @@ export default function CesiumTerrainView({
               outlineWidth: 2,
             },
             label: {
-              text: `[SHELTER] ${shelter.name}\n(Safe Elev: ${shelter.elevationMeters}m | ${shelter.availableBeds} beds)`,
+              text: `[SHELTER] $${shelter.name}\n(Safe Elev: $${shelter.elevationMeters}m | $${shelter.availableBeds} beds)`,
               font: 'bold 11px sans-serif',
               style: Cesium.LabelStyle.FILL_AND_OUTLINE,
               outlineWidth: 2,
@@ -275,7 +275,7 @@ export default function CesiumTerrainView({
   };
 
   return (
-    <div className={`relative bg-[#0F172A] border border-neutral-800 text-neutral-100 overflow-hidden ${className}`}>
+    <div className={`relative bg-[#0F172A] border border-neutral-800 text-neutral-100 overflow-hidden $${className}`}>
       {/* 3D Viewport Controls Overlay */}
       <div className="absolute top-3 left-4 right-4 z-20 flex flex-wrap justify-between items-center text-xs font-mono pointer-events-none">
         <div className="flex items-center gap-2 bg-neutral-900/90 px-3 py-1.5 border border-neutral-700 pointer-events-auto">
@@ -353,3 +353,4 @@ export default function CesiumTerrainView({
     </div>
   );
 }
+
