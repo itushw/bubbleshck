@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { calculateHydraulics, getSettlementVulnerability, FLOODPLAIN_SETTLEMENTS } from '../lib/hydrology';
+import { useState } from 'react';
+import { calculateHydraulics, getSettlementVulnerability } from '../lib/hydrology';
 import { AlertTriangle, Droplets, Waves, ArrowRight, ShieldCheck, Info, Clock } from 'lucide-react';
 
 interface RiverOverflowDiagramProps {

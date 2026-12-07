@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, usePathname } from '../lib/navigation';
 import { Play } from 'lucide-react';
 

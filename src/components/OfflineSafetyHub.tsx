@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { ShieldCheck, Download, CheckSquare, Square, Phone, Radio, AlertTriangle, FileText, Wifi, WifiOff } from 'lucide-react';
 import { getOfflineSafetyPack, saveChecklistState, exportPrintableEmergencyCard, DEFAULT_OFFLINE_PACK } from '../lib/offline-storage';
 import { OfflineSafetyPack } from '../lib/types';

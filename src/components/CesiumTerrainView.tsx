@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Layers, Eye, Navigation, Compass, AlertTriangle, ShieldCheck, Maximize2, RotateCcw } from 'lucide-react';
 import { GraphNode, ResourceUnit } from '../lib/types';
 import { WARD_COORDINATES, SAFE_SHELTERS } from '../lib/shelters-data';

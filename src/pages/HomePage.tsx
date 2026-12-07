@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useRouter, useSearchParams } from '../lib/navigation';
 import { Play, ArrowRight, Sparkles, Waves, Layers, Clock, MapPin, ShieldCheck, AlertTriangle, Search, Bot, ExternalLink, HelpCircle } from 'lucide-react';
 import NetworkMap from '../components/NetworkMap';

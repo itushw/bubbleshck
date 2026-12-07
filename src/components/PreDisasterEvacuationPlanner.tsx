@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Clock, ShieldAlert, ArrowRight, CheckCircle2, AlertTriangle, Users, Navigation, Sparkles } from 'lucide-react';
 import { SimulationState } from '../lib/types';
 import { triggerPreEmptiveEvacuation } from '../lib/simulation-engine';

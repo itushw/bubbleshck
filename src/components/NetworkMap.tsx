@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { GraphNode, GraphEdge, ResourceUnit } from '../lib/types';
 import { Plus, Minus, AlertTriangle, ShieldCheck } from 'lucide-react';
 

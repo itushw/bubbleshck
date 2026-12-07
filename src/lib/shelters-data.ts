@@ -1,4 +1,4 @@
-import { SafeShelter, EmergencyAlert, UserGeoLocation } from './types';
+import { SafeShelter, EmergencyAlert } from './types';
 
 // Reference anchor point: Saryu Basin coordination zone
 export const REGIONAL_CENTER = {

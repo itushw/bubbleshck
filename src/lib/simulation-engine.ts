@@ -7,7 +7,6 @@ import {
   ResourceUnit,
   DistressRequest,
   DisruptionEvent,
-  DecisionLogEntry,
 } from './types';
 
 export const INITIAL_NODES: GraphNode[] = [

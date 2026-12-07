@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavigationProvider, usePathname } from './lib/navigation';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';

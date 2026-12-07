@@ -1,4 +1,4 @@
-import { OfflineSafetyPack, SafeShelter } from './types';
+import { OfflineSafetyPack } from './types';
 import { SAFE_SHELTERS } from './shelters-data';
 
 const STORAGE_KEY = 'jalsetu_offline_safety_pack_v1';

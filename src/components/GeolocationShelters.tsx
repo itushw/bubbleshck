@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { MapPin, Navigation, Phone, Radio, ShieldCheck, AlertTriangle, ArrowRight, ExternalLink, RefreshCw } from 'lucide-react';
 import { getNearbyShelters, generateEmergencyAlerts, WARD_COORDINATES, SAFE_SHELTERS } from '../lib/shelters-data';
-import { SafeShelter, EmergencyAlert, UserGeoLocation } from '../lib/types';
+import { SafeShelter, UserGeoLocation } from '../lib/types';
 
 interface GeolocationSheltersProps {
   riverStageMeters: number;

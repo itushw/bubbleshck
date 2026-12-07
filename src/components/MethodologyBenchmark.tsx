@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, CheckCircle2, ShieldAlert } from 'lucide-react';
 
 export default function MethodologyBenchmark() {

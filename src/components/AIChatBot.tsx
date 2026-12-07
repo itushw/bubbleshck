@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { Send, Bot, Sparkles, Volume2, VolumeX, RefreshCw, ExternalLink } from 'lucide-react';
 import { Send, Bot, User, Sparkles, Volume2, VolumeX, ShieldCheck, AlertCircle, RefreshCw, ExternalLink } from 'lucide-react';
 import { Link } from '../lib/navigation';
 import { ChatMessage, SimulationState } from '../lib/types';

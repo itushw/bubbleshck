@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from '../lib/navigation';
 import NetworkMap from '../components/NetworkMap';
 import CesiumTerrainView from '../components/CesiumTerrainView';
@@ -11,7 +11,7 @@ import {
   injectPurabBridgeClosure,
   triggerPreEmptiveEvacuation,
 } from '../lib/simulation-engine';
-import { SimulationState, ScenarioId, ResourceUnit, DecisionLogEntry } from '../lib/types';
+import { SimulationState, ScenarioId, DecisionLogEntry } from '../lib/types';
 import {
   Play,
   Pause,

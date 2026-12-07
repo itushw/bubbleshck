@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from '../lib/navigation';
 import { ArrowLeft, CheckCircle2, ShieldAlert } from 'lucide-react';
 

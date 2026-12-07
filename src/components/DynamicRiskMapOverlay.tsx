@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Layers, Eye, Shield, AlertTriangle, Waves, Compass, Activity, Navigation } from 'lucide-react';
 import { RiskZone } from '../lib/types';
 import CesiumTerrainView from './CesiumTerrainView';
