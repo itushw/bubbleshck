@@ -34,7 +34,7 @@ export default function NetworkMap({
   const getNode = (id: string) => nodes.find((n) => n.id === id);
 
   return (
-    <div className={`relative bg-[#1A2530] text-neutral-100 overflow-hidden select-none $${className}`}>
+    <div className={`relative bg-[#1A2530] text-neutral-100 overflow-hidden select-none ${className}`}>
       {/* Top Header Strip inside canvas */}
       <div className="absolute top-3 left-4 right-4 flex justify-between items-center text-xs text-neutral-400 z-10 pointer-events-none">
         <div className="flex items-center gap-2">
@@ -88,10 +88,10 @@ export default function NetworkMap({
           </div>
           <div className="text-neutral-400 font-mono mt-1 text-[11px]">
             {hoveredNode.type === 'shelter'
-              ? `Shelter: $${hoveredNode.occupied} / $${hoveredNode.capacity} beds occupied`
+              ? `Shelter: ${hoveredNode.occupied} / ${hoveredNode.capacity} beds occupied`
               : hoveredNode.type === 'base'
               ? 'Central logistics staging depot'
-              : `Awaiting evacuation: $${hoveredNode.waitingCount} persons ($${hoveredNode.population} pop)`}
+              : `Awaiting evacuation: ${hoveredNode.waitingCount} persons (${hoveredNode.population} pop)`}
           </div>
           {hoveredNode.flooded && (
             <div className="text-red-400 font-mono text-[11px] mt-1.5 flex items-center gap-1 border-t border-neutral-800 pt-1">
@@ -110,7 +110,7 @@ export default function NetworkMap({
       {/* SVG Canvas */}
       <div
         className="w-full h-full flex items-center justify-center transition-transform duration-200"
-        style={{ transform: `scale($${zoomLevel})` }}
+        style={{ transform: `scale(${zoomLevel})` }}
       >
         <svg
           viewBox="0 0 840 460"
@@ -243,7 +243,7 @@ export default function NetworkMap({
                 {/* Visual marker based on type */}
                 {isBase ? (
                   // Base: Square with yellow/amber cross
-                  <g transform={`translate($${node.x - 10}, $${node.y - 10})`}>
+                  <g transform={`translate(${node.x - 10}, ${node.y - 10})`}>
                     <rect
                       width="20"
                       height="20"
@@ -260,7 +260,7 @@ export default function NetworkMap({
                   </g>
                 ) : isShelter ? (
                   // Shelter: Square with plus inside (matches screenshot)
-                  <g transform={`translate($${node.x - 9}, $${node.y - 9})`}>
+                  <g transform={`translate(${node.x - 9}, ${node.y - 9})`}>
                     <rect
                       width="18"
                       height="18"
@@ -319,10 +319,10 @@ export default function NetworkMap({
                   fontFamily="monospace"
                 >
                   {isShelter && node.capacity
-                    ? `$${node.occupied || 0} / $${node.capacity} beds`
+                    ? `${node.occupied || 0} / ${node.capacity} beds`
                     : isBase
                     ? 'Coordination Base'
-                    : `$${node.waitingCount} waiting ($${node.elevationMeters}m)`}
+                    : `${node.waitingCount} waiting (${node.elevationMeters}m)`}
                 </text>
               </g>
             );
@@ -342,7 +342,7 @@ export default function NetworkMap({
             const isBoat = res.type === 'rescue_boat';
 
             return (
-              <g key={res.id} transform={`translate($${posX}, $${posY})`}>
+              <g key={res.id} transform={`translate(${posX}, ${posY})`}>
                 <rect
                   x="-24"
                   y="-10"

@@ -191,7 +191,7 @@ export default function TacticalAudioDispatch() {
             <div className="grid grid-cols-3 gap-2">
               <button
                 onClick={() => setSelectedLanguage('both')}
-                className={`px-3 py-2 text-xs font-mono border cursor-pointer $${
+                className={`px-3 py-2 text-xs font-mono border cursor-pointer ${
                   selectedLanguage === 'both'
                     ? 'border-neutral-900 bg-neutral-900 text-white font-semibold'
                     : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'
@@ -201,7 +201,7 @@ export default function TacticalAudioDispatch() {
               </button>
               <button
                 onClick={() => setSelectedLanguage('hi')}
-                className={`px-3 py-2 text-xs font-mono border cursor-pointer $${
+                className={`px-3 py-2 text-xs font-mono border cursor-pointer ${
                   selectedLanguage === 'hi'
                     ? 'border-neutral-900 bg-neutral-900 text-white font-semibold'
                     : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'
@@ -211,7 +211,7 @@ export default function TacticalAudioDispatch() {
               </button>
               <button
                 onClick={() => setSelectedLanguage('en')}
-                className={`px-3 py-2 text-xs font-mono border cursor-pointer $${
+                className={`px-3 py-2 text-xs font-mono border cursor-pointer ${
                   selectedLanguage === 'en'
                     ? 'border-neutral-900 bg-neutral-900 text-white font-semibold'
                     : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'
@@ -274,7 +274,7 @@ export default function TacticalAudioDispatch() {
             </button>
             <button
               onClick={toggleSiren}
-              className={`px-4 py-2.5 border text-xs font-mono font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer $${
+              className={`px-4 py-2.5 border text-xs font-mono font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                 isSirenActive
                   ? 'border-red-600 bg-red-600 text-white animate-pulse'
                   : 'border-neutral-300 text-neutral-800 hover:bg-neutral-100'
@@ -299,7 +299,7 @@ export default function TacticalAudioDispatch() {
             {BROADCASTS.map((item, idx) => (
               <div
                 key={item.id}
-                className={`p-4 border transition-colors $${
+                className={`p-4 border transition-colors ${
                   currentBroadcastIdx === idx && isPlaying
                     ? 'border-neutral-900 bg-white ring-1 ring-neutral-900'
                     : 'border-neutral-200 bg-white'
@@ -308,7 +308,7 @@ export default function TacticalAudioDispatch() {
                 <div className="flex justify-between items-center text-xs font-mono mb-2">
                   <span className="text-neutral-500">{item.timeString}</span>
                   <span
-                    className={`text-[11px] font-semibold $${
+                    className={`text-[11px] font-semibold ${
                       item.category === 'CRITICAL_ALERT'
                         ? 'text-red-700'
                         : item.category === 'DISPATCH_ORDER'

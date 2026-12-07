@@ -62,7 +62,7 @@ export default function GoogleMapsGisView({
   };
 
   return (
-    <div className={`relative bg-neutral-900 border border-neutral-800 text-neutral-100 flex flex-col overflow-hidden $${className}`}>
+    <div className={`relative bg-neutral-900 border border-neutral-800 text-neutral-100 flex flex-col overflow-hidden ${className}`}>
       {/* Top GIS Toolbar */}
       <div className="p-3 bg-neutral-950/90 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-3 text-xs font-mono z-10">
         <div className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export default function GoogleMapsGisView({
               <button
                 key={type}
                 onClick={() => setMapTypeId(type)}
-                className={`px-2.5 py-1 uppercase text-[10px] cursor-pointer transition-colors $${
+                className={`px-2.5 py-1 uppercase text-[10px] cursor-pointer transition-colors ${
                   mapTypeId === type
                     ? 'bg-neutral-800 text-white font-bold'
                     : 'text-neutral-400 hover:text-white'
@@ -100,7 +100,7 @@ export default function GoogleMapsGisView({
           >
             <Key className="w-3 h-3 text-amber-400" />
             <span className="hidden sm:inline">API Key:</span>
-            <span className="font-mono text-neutral-400">{apiKey ? `$${apiKey.slice(0, 8)}...` : 'Not Set'}</span>
+            <span className="font-mono text-neutral-400">{apiKey ? `${apiKey.slice(0, 8)}...` : 'Not Set'}</span>
           </button>
         </div>
       </div>
@@ -188,7 +188,7 @@ export default function GoogleMapsGisView({
                     </div>
                   ) : (
                     <div>
-                      <div className={`text-[10px] font-mono uppercase font-bold $${
+                      <div className={`text-[10px] font-mono uppercase font-bold ${
                         selectedEntity.isLowLying ? 'text-red-700' : 'text-amber-700'
                       }`}>
                         {selectedEntity.isLowLying ? 'PRIORITY LOW-LYING BASIN' : 'RESIDENTIAL SECTOR'}

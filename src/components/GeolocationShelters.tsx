@@ -43,7 +43,7 @@ export default function GeolocationShelters({ riverStageMeters }: GeolocationShe
       },
       (err) => {
         setIsLocating(false);
-        setLocationError(`GPS Permission Denied or Timeout ($${err.message}). Using basin sector.`);
+        setLocationError(`GPS Permission Denied or Timeout (${err.message}). Using basin sector.`);
       },
       { timeout: 10000, enableHighAccuracy: true }
     );
@@ -144,7 +144,7 @@ export default function GeolocationShelters({ riverStageMeters }: GeolocationShe
         {alerts.map((alert) => (
           <div
             key={alert.id}
-            className={`p-4 border $${
+            className={`p-4 border ${
               alert.level === 'CRITICAL_RED'
                 ? 'bg-red-50/70 border-red-300 text-red-950'
                 : alert.level === 'WARNING_ORANGE'
@@ -153,7 +153,7 @@ export default function GeolocationShelters({ riverStageMeters }: GeolocationShe
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <span className={`px-2 py-0.5 text-[10px] font-mono font-bold uppercase $${
+              <span className={`px-2 py-0.5 text-[10px] font-mono font-bold uppercase ${
                 alert.level === 'CRITICAL_RED'
                   ? 'bg-red-600 text-white'
                   : alert.level === 'WARNING_ORANGE'

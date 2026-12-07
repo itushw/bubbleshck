@@ -101,7 +101,7 @@ export default function ReplayPage() {
             <button
               key={idx}
               onClick={() => setActiveStep(idx)}
-              className={`p-3 text-left border transition-colors cursor-pointer $${
+              className={`p-3 text-left border transition-colors cursor-pointer ${
                 activeStep === idx
                   ? 'border-neutral-900 bg-neutral-900 text-white'
                   : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'

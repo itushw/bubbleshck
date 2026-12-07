@@ -57,7 +57,7 @@ export default function RiverOverflowDiagram({
         <div className="p-3 bg-neutral-50 border border-neutral-300 min-w-[280px]">
           <div className="flex justify-between items-center text-xs font-mono mb-1">
             <span className="text-neutral-600">Simulate River Stage:</span>
-            <span className={`font-bold text-sm $${
+            <span className={`font-bold text-sm ${
               isOvertopping ? 'text-red-700' : isDanger ? 'text-amber-700' : 'text-neutral-900'
             }`}>
               {currentStage.toFixed(1)} m MSL
@@ -92,7 +92,7 @@ export default function RiverOverflowDiagram({
         </div>
         <div>
           <span className="text-neutral-500 block text-[10px]">CREST FREEBOARD BUFFER</span>
-          <span className={`text-lg font-bold tabular-nums $${
+          <span className={`text-lg font-bold tabular-nums ${
             isOvertopping ? 'text-red-700' : (hydraulics.embankmentCrestMeters - currentStage) < 1.5 ? 'text-amber-700' : 'text-emerald-700'
           }`}>
             {isOvertopping ? 'BREACHED (-' + (currentStage - hydraulics.embankmentCrestMeters).toFixed(1) + 'm)' : '+' + (hydraulics.embankmentCrestMeters - currentStage).toFixed(1) + ' m'}
@@ -110,7 +110,7 @@ export default function RiverOverflowDiagram({
           <span className="text-neutral-500 block text-[10px]">LOWEST ZONE LEAD TIME</span>
           <span className="text-lg font-bold text-red-700 tabular-nums flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-red-600 inline" />
-            <span>{isOvertopping ? '0 MIN (Submerged)' : `$${hydraulics.estimatedLeadTimeMinutes} MIN`}</span>
+            <span>{isOvertopping ? '0 MIN (Submerged)' : `${hydraulics.estimatedLeadTimeMinutes} MIN`}</span>
           </span>
           <span className="text-[10px] text-neutral-500 block mt-0.5">Target: Naya Tola (45m)</span>
         </div>
@@ -169,8 +169,8 @@ export default function RiverOverflowDiagram({
           {/* River Channel Water Body */}
           <path
             d={`
-              M 0 $${waterY}
-              L 330 $${waterY}
+              M 0 ${waterY}
+              L 330 ${waterY}
               L 330 330
               L 120 330
               L 0 300
@@ -202,8 +202,8 @@ export default function RiverOverflowDiagram({
               {/* Cascade waterfall over crest */}
               <path
                 d={`
-                  M 375 $${waterY}
-                  L 435 $${waterY}
+                  M 375 ${waterY}
+                  L 435 ${waterY}
                   Q 480 200 500 280
                   L 600 320
                   L 740 310
@@ -246,7 +246,7 @@ export default function RiverOverflowDiagram({
           {currentStage >= 51.0 && (
             <g>
               <path
-                d={`M 330 $${waterY + 15} Q 400 230 460 270`}
+                d={`M 330 ${waterY + 15} Q 400 230 460 270`}
                 fill="none"
                 stroke="#38BDF8"
                 strokeWidth="2"
@@ -379,7 +379,7 @@ export default function RiverOverflowDiagram({
               {settlements.map((s, idx) => (
                 <tr key={s.id} className={idx === 0 ? 'bg-red-50/60 font-semibold' : 'hover:bg-neutral-50'}>
                   <td className="p-3 text-neutral-900">
-                    <span className={`px-2 py-0.5 text-[10px] $${
+                    <span className={`px-2 py-0.5 text-[10px] ${
                       idx === 0 ? 'bg-red-600 text-white' : idx === 1 ? 'bg-amber-600 text-white' : 'bg-neutral-200 text-neutral-800'
                     }`}>
                       #{idx + 1}
@@ -399,13 +399,13 @@ export default function RiverOverflowDiagram({
                     )}
                   </td>
                   <td className="p-3 tabular-nums text-neutral-700">
-                    {s.waterDepthCm > 0 ? `$${s.waterDepthCm} cm` : 'Dry (Imminent)'}
+                    {s.waterDepthCm > 0 ? `${s.waterDepthCm} cm` : 'Dry (Imminent)'}
                   </td>
                   <td className="p-3 text-neutral-700">
                     {s.vulnerableGroupsCount} elders/infants ({s.population} total)
                   </td>
                   <td className="p-3">
-                    <span className={`px-2 py-0.5 text-[10px] font-bold uppercase $${
+                    <span className={`px-2 py-0.5 text-[10px] font-bold uppercase ${
                       s.riskLabel === 'Critical Evacuation'
                         ? 'bg-red-100 text-red-800 border border-red-300'
                         : s.riskLabel === 'Severe Threat'

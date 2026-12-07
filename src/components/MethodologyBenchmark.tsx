@@ -73,7 +73,7 @@ export default function MethodologyBenchmark() {
       <div className="flex border-b border-neutral-200">
         <button
           onClick={() => setSelectedProtocol('decentralized')}
-          className={`pb-3 text-xs font-mono font-medium transition-colors border-b-2 mr-8 cursor-pointer $${
+          className={`pb-3 text-xs font-mono font-medium transition-colors border-b-2 mr-8 cursor-pointer ${
             selectedProtocol === 'decentralized'
               ? 'border-neutral-900 text-neutral-900 font-bold'
               : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -83,7 +83,7 @@ export default function MethodologyBenchmark() {
         </button>
         <button
           onClick={() => setSelectedProtocol('centralized')}
-          className={`pb-3 text-xs font-mono font-medium transition-colors border-b-2 cursor-pointer $${
+          className={`pb-3 text-xs font-mono font-medium transition-colors border-b-2 cursor-pointer ${
             selectedProtocol === 'centralized'
               ? 'border-neutral-900 text-neutral-900 font-bold'
               : 'border-transparent text-neutral-500 hover:text-neutral-800'
