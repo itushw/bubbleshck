@@ -850,4 +850,3 @@ Try asking about any of these, or select one of the quick cards below!`;
     </div>
   );
 }
-

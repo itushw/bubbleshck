@@ -400,4 +400,3 @@ export default function NetworkMap({
     </div>
   );
 }
-

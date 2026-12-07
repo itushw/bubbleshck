@@ -319,4 +319,3 @@ export default function GeolocationShelters({ riverStageMeters }: GeolocationShe
     </div>
   );
 }
-
