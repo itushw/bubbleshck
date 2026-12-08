@@ -31,7 +31,6 @@ export default function GoogleMapsGisView({
   zoom = 13,
   onSelectWard,
   className = '',
-  bridgeIsOpen = true,
 }: GoogleMapsGisViewProps) {
   // Only a restricted browser Maps key belongs here. Server API keys must never use VITE_.
   const [apiKey, setApiKey] = useState<string>(() => {

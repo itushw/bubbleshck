@@ -95,10 +95,10 @@ export default function DynamicRiskMapOverlay({
   // 2D vs 3D Mode
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
   // Layer toggles
-  const [showInundationHeatmap, setShowInundationHeatmap] = useState(true);
-  const [showFlowVectors, setShowFlowVectors] = useState(true);
-  const [showElevationContours, setShowElevationContours] = useState(true);
-  const [showSensors, setShowSensors] = useState(true);
+  const [showInundationHeatmap] = useState(true);
+  const [showFlowVectors] = useState(true);
+  const [showElevationContours] = useState(true);
+  const [showSensors] = useState(true);
   const [selectedZone, setSelectedZone] = useState<RiskZone>(REGIONAL_ZONES[0]);
 
   const handleZoneClick = (z: RiskZone) => {

@@ -20,18 +20,13 @@ interface CesiumTerrainViewProps {
 
 export default function CesiumTerrainView({
   riverStageMeters,
-  nodes,
-  resources,
   bridgeIsOpen = true,
   className = '',
-  focusTarget,
 }: CesiumTerrainViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<any>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [satelliteProvider, setSatelliteProvider] = useState<'arcgis' | 'osm'>('arcgis');
-  const [terrainExaggeration, setTerrainExaggeration] = useState<number>(3.0);
   const [showFloodVolume, setShowFloodVolume] = useState<boolean>(true);
   const waterEntityRef = useRef<any>(null);
 

@@ -124,8 +124,8 @@ export function getNearbyShelters(userLat: number, userLng: number): SafeShelter
  * Generates emergency alerts based on proximity to flood crest and local elevation.
  */
 export function generateEmergencyAlerts(
-  userLat: number,
-  userLng: number,
+  _userLat: number,
+  _userLng: number,
   riverStageMeters: number
 ): EmergencyAlert[] {
   const alerts: EmergencyAlert[] = [];
