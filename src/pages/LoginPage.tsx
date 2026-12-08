@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useRouter, Link } from '../lib/navigation';
+import { Link } from '../lib/navigation';
 import { Shield, KeyRound, User, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
 
 export interface DemoUser {
@@ -87,7 +87,6 @@ export const DEMO_USERS: DemoUser[] = [
 ];
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [roomCode, setRoomCode] = useState('ROOM-01');

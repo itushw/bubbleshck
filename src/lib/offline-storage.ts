@@ -2,7 +2,6 @@ import { OfflineSafetyPack } from './types';
 import { SAFE_SHELTERS } from './shelters-data';
 
 const STORAGE_KEY = 'jalsetu_offline_safety_pack_v1';
-const CHECKLIST_KEY = 'jalsetu_evacuation_checklist_state';
 
 export const DEFAULT_OFFLINE_PACK: OfflineSafetyPack = {
   lastUpdated: new Date().toISOString(),

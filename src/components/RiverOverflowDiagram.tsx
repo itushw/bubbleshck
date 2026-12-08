@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { calculateHydraulics, getSettlementVulnerability } from '../lib/hydrology';
 import { Waves, ArrowRight, Clock } from 'lucide-react';
 
@@ -13,7 +12,6 @@ export default function RiverOverflowDiagram({
   onStageChange,
   onTriggerEarlyEvac,
 }: RiverOverflowDiagramProps) {
-  const [activeTab, setActiveTab] = useState<'cross_section' | 'hydraulic_metrics' | 'settlement_vulnerability'>('cross_section');
 
   const hydraulics = calculateHydraulics(currentStage);
   const settlements = getSettlementVulnerability(currentStage);
@@ -34,7 +32,6 @@ export default function RiverOverflowDiagram({
   const waterY = calcWaterY(currentStage);
   const isOvertopping = currentStage >= hydraulics.embankmentCrestMeters;
   const isDanger = currentStage >= hydraulics.dangerLevelMeters;
-  const isWarning = currentStage >= hydraulics.warningLevelMeters;
 
   return (
     <div className="bg-white border border-neutral-300 p-6 space-y-6">

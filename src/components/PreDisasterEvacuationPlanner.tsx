@@ -12,7 +12,6 @@ interface PreDisasterEvacuationPlannerProps {
 export default function PreDisasterEvacuationPlanner({
   simulationState,
   onUpdateState,
-  riverStageMeters,
 }: PreDisasterEvacuationPlannerProps) {
   const [deployedSuccess, setDeployedSuccess] = useState<string | null>(null);
 

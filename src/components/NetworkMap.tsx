@@ -18,7 +18,6 @@ export default function NetworkMap({
   nodes,
   edges,
   resources,
-  currentMinute,
   timeString = 'T+04 min',
   interactive = true,
   onNodeClick,
